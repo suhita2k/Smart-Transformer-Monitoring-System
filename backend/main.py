@@ -23,7 +23,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from supabase import create_client
-from telegram_alert import (
+from backend.telegram_alert import (
     TelegramAlertError,
     check_telegram_connection,
     send_test_notification,
