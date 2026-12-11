@@ -392,6 +392,7 @@ export function convertTemperatureToCelsius(value, sourceUnit) {
 }
 
 export const COMPONENTS = [
+  { id: "landing", path: "components/landing/landing.html" },
   { id: "sidebar", path: "components/sidebar/sidebar.html" },
   { id: "navbar", path: "components/navbar/navbar.html" },
   { id: "overview", path: "components/overview/overview.html" },

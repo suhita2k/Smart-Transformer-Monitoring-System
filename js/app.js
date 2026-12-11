@@ -1,5 +1,7 @@
 import { COMPONENTS, initializeBackendSettingsSync, loadSettings } from "./config.js";
 import { initializeRouter } from "./router.js";
+import { createPreloaderController } from "../components/preloader/preloader.js";
+import { initializeLanding } from "../components/landing/landing.js";
 import { initializeSidebar } from "../components/sidebar/sidebar.js";
 import { initializeNavbar } from "../components/navbar/navbar.js";
 import { initializeOverview } from "../components/overview/overview.js";
@@ -46,7 +48,10 @@ async function loadComponents() {
   await Promise.all(COMPONENTS.map(loadComponent));
 }
 
+const preloader = createPreloaderController();
+
 function initializeComponents() {
+  initializeLanding(document.querySelector('[data-component-slot="landing"]'));
   initializeSidebar(document.querySelector('[data-component-slot="sidebar"]'));
   initializeNavbar(document.querySelector('[data-component-slot="navbar"]'));
   initializeOverview(document.querySelector('[data-component-slot="overview:health"]'));
@@ -59,6 +64,7 @@ function initializeComponents() {
 }
 
 function showStartupError(error) {
+  preloader.finish();
   const errorPanel = document.querySelector("#app-error");
   const message = error instanceof Error ? error.message : String(error);
   console.error("Dashboard startup failed.", error);
@@ -73,5 +79,8 @@ Promise.resolve()
   .then(loadSettings)
   .then(loadComponents)
   .then(initializeComponents)
-  .then(() => void initializeBackendSettingsSync())
+  .then(() => {
+    preloader.markComponentsReady();
+    void initializeBackendSettingsSync();
+  })
   .catch(showStartupError);
