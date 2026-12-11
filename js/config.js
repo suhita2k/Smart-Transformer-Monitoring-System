@@ -6,11 +6,9 @@ export const APP_EVENTS = Object.freeze({
 
 export const SETTINGS_STORAGE_KEY = "smart-transformer-settings-v1";
 
-export const SENSOR_DATA_API_URL =
-  "https://127.0.0.1:8002/api/sensor-data/latest";
-export const SENSOR_HISTORY_API_URL =
-  "https://127.0.0.1:8002/api/sensor-data/history";
-export const SETTINGS_API_URL = "https://127.0.0.1:8002/api/settings";
+export const SENSOR_DATA_API_URL = "/api/sensor-data/latest";
+export const SENSOR_HISTORY_API_URL = "/api/sensor-data/history";
+export const SETTINGS_API_URL = "/api/settings";
 export const SENSOR_POLL_INTERVAL_MS = 2000;
 export const SENSOR_API_TIMEOUT_MS = 5000;
 export const SENSOR_STALE_AFTER_MS = 30_000;
