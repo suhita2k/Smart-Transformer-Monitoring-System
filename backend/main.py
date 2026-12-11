@@ -20,6 +20,8 @@ from urllib.parse import urlsplit
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from supabase import create_client
@@ -32,6 +34,7 @@ from backend.telegram_alert import (
 
 logger = logging.getLogger("uvicorn.error")
 BACKEND_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BACKEND_DIR.parent
 load_dotenv(BACKEND_DIR / ".env")
 
 
@@ -859,12 +862,15 @@ def format_sensor_reading(record: dict) -> dict:
     }
 
 
-@app.get("/")
-def read_root():
-    return {
-        "message": "Smart Transformer Monitoring API is running",
-        "status": "success",
-    }
+@app.get("/", include_in_schema=False)
+def serve_frontend():
+    index_file = PROJECT_ROOT / "index.html"
+    if not index_file.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Frontend index.html was not found.",
+        )
+    return FileResponse(index_file)
 
 
 @app.get("/health")
@@ -1438,3 +1444,13 @@ def reject_fault_event(
         "status": "success",
         "data": format_fault_event(result.data[0]),
     }
+
+# Serve frontend asset folders from the same Render service.
+for folder in ("assets", "components", "css", "js"):
+    folder_path = PROJECT_ROOT / folder
+    if folder_path.is_dir():
+        app.mount(
+            f"/{folder}",
+            StaticFiles(directory=str(folder_path)),
+            name=folder,
+        )
