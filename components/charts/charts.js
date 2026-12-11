@@ -231,7 +231,7 @@ export function initializeCharts(root) {
     try {
       const endTimestamp = Date.now();
       const startTimestamp = endTimestamp - selectedRangeMinutes * 60_000;
-      const pageUrl = new URL(SENSOR_HISTORY_API_URL);
+      const pageUrl = new URL(SENSOR_HISTORY_API_URL, window.location.origin);
       pageUrl.searchParams.set("limit", String(HISTORY_PAGE_SIZE));
       pageUrl.searchParams.set("start_time", new Date(startTimestamp).toISOString());
       pageUrl.searchParams.set("end_time", new Date(endTimestamp).toISOString());
