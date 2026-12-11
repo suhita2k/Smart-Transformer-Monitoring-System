@@ -1,0 +1,37 @@
+<article class="status-panel device-panel" id="device-status" aria-labelledby="device-title">
+  <div class="panel-heading">
+    <div class="panel-heading-icon device-heading-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M10 7h4m-3 10h2M9 10h.01M12 10h.01M15 10h.01"/></svg>
+    </div>
+    <div class="panel-title">
+      <p class="section-kicker">EDGE CONTROLLER</p>
+      <h3 id="device-title">Device connection</h3>
+    </div>
+    <span class="connected-badge">FASTAPI SENSOR FEED</span>
+  </div>
+
+  <div class="device-identity">
+    <div class="device-chip" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M10 7h4m-3 10h2M9 10h.01M12 10h.01M15 10h.01"/></svg>
+    </div>
+    <div>
+      <strong data-device-name>ESP32 sensor gateway</strong>
+      <span>Sensor readings received through FastAPI</span>
+    </div>
+    <span class="device-online" data-status="loading">
+      <span aria-hidden="true"></span>
+      <span data-device-connection-status>Loading…</span>
+    </span>
+  </div>
+
+  <dl class="device-details">
+    <div><dt>Device ID</dt><dd data-device-id>ESP32-SENSOR-01</dd></div>
+    <div><dt>Network</dt><dd>FastAPI sensor API</dd></div>
+    <div><dt>Signal strength</dt><dd>Not provided by API</dd></div>
+    <div><dt>Hardware heartbeat</dt><dd>Not provided by API</dd></div>
+  </dl>
+  <div class="device-footer">
+    <span>Data source</span>
+    <strong>FastAPI · latest sensor reading</strong>
+  </div>
+</article>

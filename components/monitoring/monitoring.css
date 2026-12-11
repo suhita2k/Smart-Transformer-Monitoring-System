@@ -1,0 +1,284 @@
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  margin: 4px 0 0;
+  color: #8c98a8;
+  font-size: 9px;
+}
+
+.section-heading .reading-timestamp {
+  color: #8496ac;
+  font-size: 8px;
+}
+
+.updated-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a0aab7;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.connection-status-group {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+
+.updated-label strong {
+  font: inherit;
+}
+
+.live-pulse {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #26b783;
+  box-shadow: 0 0 0 3px #e5f7ef;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.metric-card {
+  position: relative;
+  min-height: 185px;
+  padding: 16px 17px 0;
+}
+
+.metric-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--metric-color);
+  content: "";
+  opacity: .8;
+}
+
+.voltage-card {
+  --metric-color: #4289ee;
+  --metric-soft: #eef5ff;
+}
+
+.current-card {
+  --metric-color: #20a981;
+  --metric-soft: #eaf8f3;
+}
+
+.temperature-card {
+  --metric-color: #e49648;
+  --metric-soft: #fff5eb;
+}
+
+.metric-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.metric-icon {
+  width: 30px;
+  height: 30px;
+  background: var(--metric-soft);
+  color: var(--metric-color);
+}
+
+.metric-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+}
+
+.metric-label {
+  color: #78879a;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.metric-reading {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: 19px;
+}
+
+.metric-reading strong {
+  color: #1c2b3f;
+  font-size: 31px;
+  font-weight: 650;
+  letter-spacing: -1.2px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-reading > span {
+  color: #8290a1;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.metric-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.metric-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #708095;
+  font-size: 8px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.state-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--metric-color);
+}
+
+.metric-range {
+  color: #a0aab7;
+  font-size: 8px;
+  text-align: right;
+}
+
+.sparkline {
+  height: 39px;
+  margin: 12px -17px 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff, var(--metric-soft));
+}
+
+.sparkline svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--metric-color);
+  stroke-width: 1.6;
+}
+
+.updated-label {
+  color: #8496ac;
+}
+
+.live-pulse {
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgb(52 211 153 / 12%), 0 0 9px rgb(52 211 153 / 45%);
+}
+
+.voltage-card {
+  --metric-color: #2563eb;
+  --metric-soft: rgb(37 99 235 / 16%);
+}
+
+.current-card {
+  --metric-color: #38bdf8;
+  --metric-soft: rgb(56 189 248 / 13%);
+}
+
+.temperature-card {
+  --metric-color: #fbbf24;
+  --metric-soft: rgb(251 191 36 / 12%);
+}
+
+.metric-card::before {
+  height: 2px;
+  opacity: 1;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--metric-color) 65%, transparent);
+}
+
+.metric-icon {
+  border: 1px solid color-mix(in srgb, var(--metric-color) 26%, transparent);
+  background: var(--metric-soft);
+  color: var(--metric-color);
+}
+
+.metric-label {
+  color: #9aacc2;
+}
+
+.metric-reading strong {
+  color: #f8fafc;
+}
+
+.metric-reading > span {
+  color: #a6b5c8;
+}
+
+.metric-state {
+  color: #b0bfd0;
+}
+
+.sparkline {
+  background: linear-gradient(180deg, rgb(10 22 39 / 0%), var(--metric-soft));
+}
+
+.metric-state {
+  font-weight: 650;
+}
+
+.metric-state[data-status="normal"] {
+  color: #34d399;
+}
+
+.metric-state[data-status="warning"] {
+  color: #fb923c;
+}
+
+.metric-state[data-status="critical"] {
+  color: #f87171;
+}
+
+.metric-state[data-status="loading"] {
+  color: #94a3b8;
+}
+
+.metric-state .state-dot {
+  background: currentColor;
+  box-shadow: 0 0 7px currentColor;
+}
+
+.updated-label[data-backend-connection-state="loading"] .live-pulse,
+.updated-label[data-sensor-connection-state="loading"] .live-pulse {
+  background: #fbbf24;
+  box-shadow: 0 0 0 3px rgb(251 191 36 / 12%);
+}
+
+.updated-label[data-backend-connection-state="offline"],
+.updated-label[data-backend-connection-state="error"],
+.updated-label[data-sensor-connection-state="disconnected"] {
+  color: #fca5a5;
+}
+
+.updated-label[data-backend-connection-state="offline"] .live-pulse,
+.updated-label[data-backend-connection-state="error"] .live-pulse,
+.updated-label[data-sensor-connection-state="disconnected"] .live-pulse {
+  background: #f87171;
+  box-shadow: 0 0 0 3px rgb(248 113 113 / 12%);
+}
+
+.updated-label[data-backend-connection-state="online"],
+.updated-label[data-sensor-connection-state="online"] {
+  color: #6ee7b7;
+}
+

@@ -1,0 +1,69 @@
+<template data-component-part="heading">
+  <section class="page-heading" aria-labelledby="overview-title">
+    <div>
+      <p class="section-kicker">CONTROL ROOM <span class="kicker-line"></span> OVERVIEW</p>
+      <h2 id="overview-title">Dashboard overview</h2>
+      <p class="page-subtitle">Monitor transformer performance and connected device health.</p>
+    </div>
+    <div class="data-mode" data-source="live"><span class="data-mode-dot"></span> LIVE API DATA</div>
+  </section>
+</template>
+
+<template data-component-part="health">
+  <article class="status-panel health-panel" data-status="loading" aria-labelledby="health-title">
+    <div class="panel-heading">
+      <div class="panel-heading-icon health-heading-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m12 3 8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>
+      </div>
+      <div class="panel-title">
+        <p class="section-kicker">OVERALL CONDITION</p>
+        <h3 id="health-title">System health</h3>
+      </div>
+      <span class="health-badge" id="health-status" data-status="loading">
+        <span class="health-status-dot" aria-hidden="true"></span>
+        <span data-health-label>WAITING</span>
+      </span>
+    </div>
+
+    <div class="health-score-row">
+      <div class="health-score" data-status="loading"><strong data-health-score>—</strong><span>/100</span></div>
+      <p data-health-summary>Waiting for live sensor readings.</p>
+    </div>
+    <div class="virtual-led-status" id="virtual-led-status" data-status="loading">
+      <span class="virtual-led" aria-hidden="true"></span>
+      <span data-virtual-led-label>SENSOR STATUS · WAITING</span>
+    </div>
+    <div class="health-meter" role="meter" aria-label="System health score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-status="loading">
+      <span style="width: 0%"></span>
+    </div>
+    <div class="health-breakdown">
+      <div class="health-item" data-health-sensor="voltage" data-status="loading">
+        <span class="health-item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.1l.5-8.2Z"/></svg></span>
+        <span class="health-item-name">Electrical stability</span>
+        <span class="health-item-value" data-health-sensor-label>Waiting</span>
+        <span class="health-item-dot"></span>
+      </div>
+      <div class="health-item" data-health-sensor="temperature" data-status="loading">
+        <span class="health-item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z"/></svg></span>
+        <span class="health-item-name">Thermal condition</span>
+        <span class="health-item-value" data-health-sensor-label>Waiting</span>
+        <span class="health-item-dot"></span>
+      </div>
+      <div class="health-item" data-health-sensor="current" data-status="loading">
+        <span class="health-item-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M6.5 16V11m5 5V5m5 11v-7"/></svg></span>
+        <span class="health-item-name">Load balance</span>
+        <span class="health-item-value" data-health-sensor-label>Waiting</span>
+        <span class="health-item-dot"></span>
+      </div>
+    </div>
+    <a class="alert-history" id="alert-summary" href="#alert-history">
+      <span class="alert-history-icon" aria-hidden="true">!</span>
+      <span class="alert-history-copy">
+        <strong>Alert history</strong>
+        <small id="active-fault-summary">No active faults</small>
+      </span>
+      <span class="alert-total" id="active-fault-count">00</span>
+    </a>
+    <p class="sample-caption">Health score is calculated from live sensor readings.</p>
+  </article>
+</template>

@@ -1,0 +1,342 @@
+.sidebar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: 256px;
+  flex-direction: column;
+  padding: 27px 16px 15px;
+  background:
+    radial-gradient(ellipse at 20% 5%, rgb(44 86 135 / 18%), transparent 42%),
+    var(--navy);
+  color: #d7e1ee;
+}
+
+.brand {
+  display: flex;
+  min-height: 47px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 7px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(88 163 255 / 28%);
+  border-radius: 11px;
+  background: rgb(48 119 204 / 18%);
+  color: #69b4ff;
+}
+
+.brand-mark svg {
+  width: 28px;
+  height: 28px;
+  stroke: none;
+}
+
+.brand-copy strong {
+  display: block;
+  color: #f5f8fc;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -.15px;
+  white-space: nowrap;
+}
+
+.brand-copy small {
+  display: block;
+  margin-top: 4px;
+  color: #77889e;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.15px;
+}
+
+.nav-label {
+  margin: 42px 10px 12px;
+  color: #718198;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.35px;
+}
+
+.navigation {
+  display: grid;
+  gap: 5px;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #9cacc0;
+  font-size: 11px;
+  font-weight: 500;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.nav-link svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: #8092a9;
+  stroke-width: 1.65;
+}
+
+.nav-link:hover {
+  background: rgb(255 255 255 / 5%);
+  color: #edf4fd;
+}
+
+.nav-link.is-active {
+  border-color: rgb(85 151 230 / 13%);
+  background: linear-gradient(90deg, rgb(55 126 209 / 24%), rgb(55 126 209 / 10%));
+  color: #f1f7ff;
+}
+
+.nav-link.is-active::before {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: -17px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #4e9cf7;
+  content: "";
+}
+
+.nav-link.is-active svg {
+  color: #66aeff;
+}
+
+.nav-live-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #36c995;
+  box-shadow: 0 0 9px rgb(54 201 149 / 56%);
+}
+
+.nav-count {
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  place-items: center;
+  margin-left: auto;
+  border-radius: 5px;
+  background: rgb(245 159 84 / 13%);
+  color: #eda45d;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.sidebar-device {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 13px 10px;
+  border: 1px solid rgb(146 170 202 / 12%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 3%);
+}
+
+.sidebar-device-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: rgb(61 139 223 / 14%);
+  color: #69adf7;
+}
+
+.sidebar-device-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sidebar-device-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #72849b;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .9px;
+}
+
+.sidebar-device strong {
+  color: #e1e9f4;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.online-indicator {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #39c68f;
+  box-shadow: 0 0 8px rgb(57 198 143 / 45%);
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 15px 3px 1px;
+  color: #74859b;
+  font-size: 9px;
+}
+
+.preview-tag {
+  margin-left: auto;
+  padding: 3px 5px;
+  border: 1px solid rgb(122 149 180 / 15%);
+  border-radius: 3px;
+  color: #8596ab;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+
+.sidebar {
+  border-right: 1px solid rgb(56 189 248 / 12%);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgb(37 99 235 / 15%), transparent 42%),
+    linear-gradient(180deg, #081323 0%, #060e1b 100%);
+  color: #d7e5f5;
+  box-shadow: 12px 0 35px rgb(0 0 0 / 15%);
+}
+
+.brand-mark {
+  border-color: rgb(56 189 248 / 35%);
+  background: linear-gradient(145deg, rgb(37 99 235 / 28%), rgb(56 189 248 / 10%));
+  color: #7dd3fc;
+  box-shadow: inset 0 0 16px rgb(56 189 248 / 8%);
+}
+
+.brand-copy strong,
+.sidebar-device strong {
+  color: #f8fafc;
+}
+
+.brand-copy small,
+.nav-label,
+.sidebar-device-label,
+.sidebar-footer {
+  color: #8293aa;
+}
+
+.nav-link {
+  color: #9aacc2;
+  transition:
+    background-color .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    transform .2s ease;
+}
+
+.nav-link svg {
+  color: #8296b0;
+  transition: color .2s ease;
+}
+
+.nav-link:hover {
+  transform: translateX(2px);
+  background: rgb(56 189 248 / 7%);
+  color: #f8fafc;
+}
+
+.nav-link.is-active {
+  border-color: rgb(56 189 248 / 22%);
+  background: linear-gradient(100deg, rgb(37 99 235 / 25%), rgb(56 189 248 / 8%));
+  color: #f8fafc;
+  box-shadow: inset 0 0 18px rgb(37 99 235 / 8%);
+}
+
+.nav-link.is-active::before {
+  background: #38bdf8;
+  box-shadow: 0 0 12px rgb(56 189 248 / 75%);
+}
+
+.nav-link.is-active svg {
+  color: #7dd3fc;
+}
+
+.nav-live-dot,
+.online-indicator {
+  background: #34d399;
+  box-shadow: 0 0 10px rgb(52 211 153 / 55%);
+}
+
+.nav-count {
+  border: 1px solid rgb(251 191 36 / 16%);
+  background: rgb(251 191 36 / 9%);
+  color: #fcd34d;
+}
+
+.sidebar-device {
+  border-color: rgb(56 189 248 / 15%);
+  background: linear-gradient(135deg, rgb(56 189 248 / 7%), rgb(255 255 255 / 2%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 3%);
+}
+
+.sidebar-device-icon {
+  background: rgb(37 99 235 / 20%);
+  color: #7dd3fc;
+}
+
+.preview-tag {
+  border-color: rgb(148 163 184 / 20%);
+  color: #9aacc2;
+}
+
+.footer-status-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgb(56 189 248 / 55%);
+}
+
+.sidebar-backdrop {
+  background: rgb(2 6 15 / 68%);
+}
+
+.sidebar-device > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.sidebar-device strong,
+.sidebar-device small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-device small {
+  margin-top: 3px;
+  color: #8293aa;
+  font-size: 7px;
+}
+
+.device-preview-indicator {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 7px rgb(251 191 36 / 40%);
+}

@@ -1,0 +1,257 @@
+.device-heading-icon {
+  background: #edf4ff;
+  color: #4889dc;
+}
+
+.connected-badge {
+  background: #edf8f3;
+  color: #328966;
+}
+
+.device-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 12px;
+  padding: 11px;
+  border: 1px solid #edf1f5;
+  border-radius: 7px;
+  background: #fbfcfe;
+}
+
+.device-chip {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #e1ebf8;
+  border-radius: 8px;
+  background: #f0f6ff;
+  color: #4988d6;
+}
+
+.device-chip svg {
+  width: 20px;
+  height: 20px;
+}
+
+.device-identity > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.device-identity strong,
+.device-identity > div:nth-child(2) > span {
+  display: block;
+}
+
+.device-identity strong {
+  color: #324258;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.device-identity > div:nth-child(2) > span {
+  margin-top: 4px;
+  color: #8e9aaa;
+  font-size: 8px;
+}
+
+.device-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #33906c;
+  font-size: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.device-online span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #37b587;
+}
+
+.device-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+  margin: 0;
+}
+
+.device-details > div {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  border-bottom: 1px solid #f0f3f6;
+}
+
+.device-details dt {
+  color: #8794a4;
+  font-size: 8px;
+}
+
+.device-details dd {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: #46566b;
+  font-size: 8px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.wifi-icon {
+  color: #4389d9;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.signal-bars {
+  display: inline-flex;
+  height: 12px;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.signal-bars i {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: #35ad7e;
+}
+
+.signal-bars i:nth-child(1) {
+  height: 4px;
+}
+
+.signal-bars i:nth-child(2) {
+  height: 7px;
+}
+
+.signal-bars i:nth-child(3) {
+  height: 9px;
+}
+
+.signal-bars i:nth-child(4) {
+  height: 12px;
+  opacity: .45;
+}
+
+.heartbeat-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #36b181;
+}
+
+.device-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 11px;
+  color: #8895a4;
+  font-size: 8px;
+}
+
+.device-footer strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #418a6d;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.connection-line {
+  width: 42px;
+  height: 4px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #3bb789 80%, #e8f1ed 80%);
+}
+
+.device-heading-icon {
+  border: 1px solid rgb(56 189 248 / 19%);
+  background: rgb(56 189 248 / 9%);
+  color: #7dd3fc;
+}
+
+.device-identity {
+  border-color: rgb(56 189 248 / 14%);
+  background: linear-gradient(110deg, rgb(56 189 248 / 6%), rgb(8 18 33 / 62%));
+}
+
+.device-chip {
+  border-color: rgb(56 189 248 / 20%);
+  background: rgb(37 99 235 / 14%);
+  color: #7dd3fc;
+}
+
+.device-identity strong {
+  color: #f1f6fc;
+}
+
+.device-identity > div:nth-child(2) > span {
+  color: #94a3b8;
+}
+
+.device-online {
+  color: #6ee7b7;
+}
+
+.device-details > div {
+  border-bottom-color: rgb(148 163 184 / 11%);
+}
+
+.device-details dt {
+  color: #94a3b8;
+}
+
+.device-details dd {
+  color: #d4deea;
+}
+
+.wifi-icon {
+  color: #38bdf8;
+}
+
+.signal-bars i {
+  background: #38bdf8;
+  box-shadow: 0 0 5px rgb(56 189 248 / 35%);
+}
+
+.connection-line {
+  background: linear-gradient(90deg, #34d399 80%, rgb(148 163 184 / 16%) 80%);
+}
+
+.device-online[data-status="loading"] {
+  color: #fcd34d;
+}
+
+.device-online[data-status="loading"] > span:first-child {
+  background: #fbbf24;
+}
+
+.device-online[data-status="offline"],
+.device-online[data-status="disconnected"] {
+  color: #fca5a5;
+}
+
+.device-online[data-status="offline"] > span:first-child,
+.device-online[data-status="disconnected"] > span:first-child {
+  background: #f87171;
+}
+
+.device-online[data-status="online"] {
+  color: #6ee7b7;
+}
+
+.device-online[data-status="online"] > span:first-child {
+  background: #34d399;
+}

@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "start:frontend": "node scripts/frontend-server.js"
+  }
+}

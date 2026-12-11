@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050b18">
+    <meta
+      name="description"
+      content="Smart Transformer Monitoring System dashboard"
+    >
+    <title>Smart Transformer Monitoring System</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="components/sidebar/sidebar.css">
+    <link rel="stylesheet" href="components/navbar/navbar.css">
+    <link rel="stylesheet" href="components/overview/overview.css">
+    <link rel="stylesheet" href="components/monitoring/monitoring.css">
+    <link rel="stylesheet" href="components/charts/charts.css">
+    <link rel="stylesheet" href="components/alerts/alerts.css">
+    <link rel="stylesheet" href="components/device-status/device-status.css">
+    <link rel="stylesheet" href="components/settings/settings.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div data-component-slot="sidebar"></div>
+      <div class="main-column">
+        <div data-component-slot="navbar"></div>
+        <main class="dashboard" id="dashboard">
+          <div data-component-slot="overview:heading"></div>
+          <div data-component-slot="alerts:notification"></div>
+          <div data-component-slot="monitoring"></div>
+          <div data-component-slot="charts"></div>
+          <section class="status-grid" aria-label="System and device status">
+            <div data-component-slot="overview:health"></div>
+            <div data-component-slot="device-status"></div>
+          </section>
+          <div data-component-slot="alerts:history"></div>
+          <div data-component-slot="settings"></div>
+          <p class="app-error" id="app-error" role="alert" hidden></p>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,232 @@
+.topbar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 38px;
+  border-bottom: 1px solid #e8edf3;
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(12px);
+}
+
+.topbar-title {
+  min-width: 0;
+}
+
+.topbar-kicker {
+  margin: 0 0 5px;
+  color: #96a2b1;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.topbar-title h1 {
+  overflow: hidden;
+  margin: 0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 21px;
+}
+
+.system-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid #dff2e9;
+  border-radius: 20px;
+  background: #f5fbf8;
+  color: #368a68;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pulse-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25ae79;
+}
+
+.pulse-dot::after {
+  position: absolute;
+  inset: -3px;
+  border: 1px solid rgb(37 174 121 / 38%);
+  border-radius: inherit;
+  content: "";
+}
+
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #758398;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clock-date {
+  color: #9aa5b2;
+}
+
+.clock-time {
+  color: #66758a;
+  font-weight: 600;
+}
+
+.profile-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.profile-avatar {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border: 1px solid #dce8f6;
+  border-radius: 50%;
+  background: #edf4fc;
+  color: #4c78a9;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.profile-copy strong,
+.profile-copy small {
+  display: block;
+}
+
+.profile-copy strong {
+  color: #3b4b60;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.profile-copy small {
+  margin-top: 3px;
+  color: #96a1af;
+  font-size: 8px;
+}
+
+.profile-chevron {
+  width: 13px;
+  height: 13px;
+  color: #95a1b0;
+}
+
+.topbar {
+  border-bottom-color: rgb(148 163 184 / 12%);
+  background: rgb(5 11 24 / 82%);
+  box-shadow: 0 8px 26px rgb(0 0 0 / 12%);
+  backdrop-filter: blur(18px);
+}
+
+.topbar-kicker,
+.section-kicker {
+  color: #7f91aa;
+}
+
+.system-status {
+  border-color: rgb(52 211 153 / 22%);
+  background: rgb(52 211 153 / 8%);
+  color: #6ee7b7;
+  box-shadow: inset 0 0 12px rgb(52 211 153 / 4%);
+}
+
+.pulse-dot {
+  background: #34d399;
+  box-shadow: 0 0 9px rgb(52 211 153 / 65%);
+}
+
+.pulse-dot::after {
+  border-color: rgb(52 211 153 / 45%);
+}
+
+.clock,
+.clock-time {
+  color: #c3d0df;
+}
+
+.clock-date,
+.profile-copy small {
+  color: #8293aa;
+}
+
+.profile-avatar {
+  border-color: rgb(56 189 248 / 24%);
+  background: linear-gradient(145deg, rgb(37 99 235 / 28%), rgb(56 189 248 / 11%));
+  color: #bae6fd;
+}
+
+.profile-copy strong {
+  color: #e2eaf4;
+}
+
+.profile-chevron {
+  color: #8293aa;
+}
+
+.menu-toggle {
+  border-color: rgb(56 189 248 / 22%);
+  background: rgb(11 22 39 / 88%);
+}
+
+.menu-toggle span {
+  background: #b6c8dc;
+}
+
+.system-status[data-status="normal"] {
+  border-color: rgb(52 211 153 / 22%);
+  background: rgb(52 211 153 / 8%);
+  color: #6ee7b7;
+}
+
+.system-status[data-status="warning"] {
+  border-color: rgb(251 146 60 / 28%);
+  background: rgb(251 146 60 / 10%);
+  color: #fdba74;
+}
+
+.system-status[data-status="critical"] {
+  border-color: rgb(248 113 113 / 30%);
+  background: rgb(248 113 113 / 10%);
+  color: #fca5a5;
+}
+
+.system-status[data-status="warning"] .pulse-dot {
+  background: #fb923c;
+  box-shadow: 0 0 9px rgb(251 146 60 / 65%);
+}
+
+.system-status[data-status="warning"] .pulse-dot::after {
+  border-color: rgb(251 146 60 / 45%);
+}
+
+.system-status[data-status="critical"] .pulse-dot {
+  background: #f87171;
+  box-shadow: 0 0 9px rgb(248 113 113 / 65%);
+}
+
+.system-status[data-status="critical"] .pulse-dot::after {
+  border-color: rgb(248 113 113 / 45%);
+}

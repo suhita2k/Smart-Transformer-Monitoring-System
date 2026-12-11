@@ -1,0 +1,84 @@
+<section class="monitoring-section" id="live-monitoring" aria-labelledby="monitoring-title">
+  <div class="section-heading">
+    <div>
+      <h3 id="monitoring-title">Live monitoring</h3>
+      <p>Electrical and thermal measurements</p>
+      <time class="reading-timestamp" data-reading-timestamp datetime="">Reading timestamp: unavailable</time>
+    </div>
+    <div class="connection-status-group" aria-label="Connection status">
+      <span class="updated-label" data-backend-connection-state="loading" role="status" aria-live="polite">
+        <span class="live-pulse" aria-hidden="true"></span>
+        <span>BACKEND <strong data-backend-connection-status>Loading…</strong></span>
+      </span>
+      <span class="updated-label" data-sensor-connection-state="loading" role="status" aria-live="polite">
+        <span class="live-pulse" aria-hidden="true"></span>
+        <span>ESP32 <strong data-sensor-connection-status>Checking…</strong></span>
+      </span>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    <article class="metric-card voltage-card">
+      <div class="metric-heading">
+        <div class="metric-icon voltage-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.1l.5-8.2Z"/></svg>
+        </div>
+        <span class="metric-label">VOLTAGE</span>
+        <span class="more-indicator" aria-hidden="true">···</span>
+      </div>
+      <div class="metric-reading"><strong data-sensor-value="voltage">Loading…</strong><span data-sensor-unit="voltage">V</span></div>
+      <div class="metric-foot">
+        <span class="metric-state" data-sensor-status="voltage" data-status="loading"><span class="state-dot" aria-hidden="true"></span><span data-sensor-label>Waiting</span></span>
+        <span class="metric-range" data-sensor-threshold="voltage"></span>
+      </div>
+      <div class="sparkline voltage-spark" aria-hidden="true">
+        <svg viewBox="0 0 260 48" preserveAspectRatio="none">
+          <path class="spark-fill" data-sparkline-fill="voltage"></path>
+          <path class="spark-path" data-sparkline-line="voltage"></path>
+        </svg>
+      </div>
+    </article>
+
+    <article class="metric-card current-card">
+      <div class="metric-heading">
+        <div class="metric-icon current-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18m-5-5 5 5 5-5M7 7h10"/></svg>
+        </div>
+        <span class="metric-label">CURRENT</span>
+        <span class="more-indicator" aria-hidden="true">···</span>
+      </div>
+      <div class="metric-reading"><strong data-sensor-value="current">Loading…</strong><span data-sensor-unit="current">A</span></div>
+      <div class="metric-foot">
+        <span class="metric-state" data-sensor-status="current" data-status="loading"><span class="state-dot" aria-hidden="true"></span><span data-sensor-label>Waiting</span></span>
+        <span class="metric-range" data-sensor-threshold="current"></span>
+      </div>
+      <div class="sparkline current-spark" aria-hidden="true">
+        <svg viewBox="0 0 260 48" preserveAspectRatio="none">
+          <path class="spark-fill" data-sparkline-fill="current"></path>
+          <path class="spark-path" data-sparkline-line="current"></path>
+        </svg>
+      </div>
+    </article>
+
+    <article class="metric-card temperature-card">
+      <div class="metric-heading">
+        <div class="metric-icon temperature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z"/><path d="M11 12v6"/></svg>
+        </div>
+        <span class="metric-label">TEMPERATURE</span>
+        <span class="more-indicator" aria-hidden="true">···</span>
+      </div>
+      <div class="metric-reading"><strong data-sensor-value="temperature">Loading…</strong><span data-sensor-unit="temperature">°C</span></div>
+      <div class="metric-foot">
+        <span class="metric-state" data-sensor-status="temperature" data-status="loading"><span class="state-dot" aria-hidden="true"></span><span data-sensor-label>Waiting</span></span>
+        <span class="metric-range" data-sensor-threshold="temperature"></span>
+      </div>
+      <div class="sparkline temperature-spark" aria-hidden="true">
+        <svg viewBox="0 0 260 48" preserveAspectRatio="none">
+          <path class="spark-fill" data-sparkline-fill="temperature"></path>
+          <path class="spark-path" data-sparkline-line="temperature"></path>
+        </svg>
+      </div>
+    </article>
+  </div>
+</section>

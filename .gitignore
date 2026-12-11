@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.env
+.env.*
+!.env.example
+*.pyc
+certs/
+*.pem
+*.key
+
+# Local database files
+*.sqlite3
+*.db

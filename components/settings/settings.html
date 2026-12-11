@@ -1,0 +1,164 @@
+<section class="settings-page" id="settings" aria-labelledby="settings-title">
+  <header class="settings-heading">
+    <div>
+      <p class="section-kicker">SYSTEM CONTROL <span class="kicker-line"></span> CONFIGURATION</p>
+      <h2 id="settings-title">Settings &amp; Configuration</h2>
+      <p>Configure sensor thresholds and dashboard preferences for the live ESP32 feed.</p>
+    </div>
+    <span class="settings-demo-tag">LIVE API</span>
+  </header>
+
+  <p class="settings-notice">
+    Confirm configured warning and critical limits against your sensors and transformer before relying on alerts.
+  </p>
+
+  <form class="settings-form" id="settings-form" novalidate>
+    <div class="settings-grid">
+      <fieldset class="settings-card thresholds-card">
+        <legend>Sensor thresholds</legend>
+        <p class="settings-card-description">Warnings and critical limits are evaluated against live sensor readings.</p>
+
+        <section class="settings-sensor-group" aria-labelledby="voltage-settings-title">
+          <div class="settings-sensor-heading">
+            <h3 id="voltage-settings-title">Voltage</h3>
+            <span>Measured voltage · V</span>
+          </div>
+          <div class="threshold-fields voltage-threshold-fields">
+            <label class="settings-field">
+              <span>Warning minimum <small>V</small></span>
+              <input id="voltage-warning-min" name="voltageWarningMin" type="number" step="0.1" required>
+            </label>
+            <label class="settings-field">
+              <span>Warning maximum <small>V</small></span>
+              <input id="voltage-warning-max" name="voltageWarningMax" type="number" step="0.1" required>
+            </label>
+            <label class="settings-field">
+              <span>Critical minimum <small>V</small></span>
+              <input id="voltage-critical-min" name="voltageCriticalMin" type="number" step="0.1" required>
+            </label>
+            <label class="settings-field">
+              <span>Critical maximum <small>V</small></span>
+              <input id="voltage-critical-max" name="voltageCriticalMax" type="number" step="0.1" required>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-sensor-group" aria-labelledby="current-settings-title">
+          <div class="settings-sensor-heading">
+            <h3 id="current-settings-title">Current</h3>
+            <span>Load current · A</span>
+          </div>
+          <div class="threshold-fields">
+            <label class="settings-field">
+              <span>Warning maximum <small>A</small></span>
+              <input id="current-warning-max" name="currentWarningMax" type="number" min="0" max="100" step="0.1" required>
+            </label>
+            <label class="settings-field">
+              <span>Critical maximum <small>A</small></span>
+              <input id="current-critical-max" name="currentCriticalMax" type="number" min="0" max="100" step="0.1" required>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-sensor-group" aria-labelledby="temperature-settings-title">
+          <div class="settings-sensor-heading">
+            <h3 id="temperature-settings-title">Temperature</h3>
+            <span>Threshold values follow the selected temperature unit.</span>
+          </div>
+          <div class="threshold-fields">
+            <label class="settings-field">
+              <span>Warning maximum <small data-temperature-unit-label>°C</small></span>
+              <input id="temperature-warning-max" name="temperatureWarningMax" type="number" step="0.1" required>
+            </label>
+            <label class="settings-field">
+              <span>Critical maximum <small data-temperature-unit-label>°C</small></span>
+              <input id="temperature-critical-max" name="temperatureCriticalMax" type="number" step="0.1" required>
+            </label>
+          </div>
+        </section>
+      </fieldset>
+
+      <fieldset class="settings-card preferences-card">
+        <legend>System preferences</legend>
+        <p class="settings-card-description">Live readings refresh automatically every 2 seconds.</p>
+
+        <label class="settings-field" for="temperature-unit">
+          <span>Temperature unit</span>
+          <select id="temperature-unit" name="temperatureUnit">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+          </select>
+        </label>
+
+      </fieldset>
+
+      <fieldset class="settings-card alerts-preferences-card">
+        <legend>Alert preferences</legend>
+        <p class="settings-card-description">Choose which live sensor faults are recorded in alert history.</p>
+
+        <label class="settings-toggle" for="voltage-alerts">
+          <span class="settings-toggle-copy">
+            <strong>Voltage alerts</strong>
+            <small>Overvoltage and undervoltage events</small>
+          </span>
+          <input id="voltage-alerts" name="voltageAlerts" type="checkbox">
+          <span class="settings-switch" aria-hidden="true"></span>
+        </label>
+        <label class="settings-toggle" for="current-alerts">
+          <span class="settings-toggle-copy">
+            <strong>Current alerts</strong>
+            <small>Overcurrent events</small>
+          </span>
+          <input id="current-alerts" name="currentAlerts" type="checkbox">
+          <span class="settings-switch" aria-hidden="true"></span>
+        </label>
+        <label class="settings-toggle" for="temperature-alerts">
+          <span class="settings-toggle-copy">
+            <strong>Temperature alerts</strong>
+            <small>Overtemperature events</small>
+          </span>
+          <input id="temperature-alerts" name="temperatureAlerts" type="checkbox">
+          <span class="settings-switch" aria-hidden="true"></span>
+        </label>
+        <label class="settings-toggle" for="warning-notifications">
+          <span class="settings-toggle-copy">
+            <strong>Warning notifications</strong>
+            <small>Show the prominent banner for warning-level events</small>
+          </span>
+          <input id="warning-notifications" name="warningNotifications" type="checkbox">
+          <span class="settings-switch" aria-hidden="true"></span>
+        </label>
+      </fieldset>
+
+      <fieldset class="settings-card device-configuration-card">
+        <legend>Device configuration</legend>
+        <p class="settings-card-description">These fields change dashboard labels only; they do not configure the ESP32.</p>
+
+        <label class="settings-field" for="device-name">
+          <span>Device name</span>
+          <input id="device-name" name="deviceName" type="text" maxlength="40" autocomplete="off" required>
+        </label>
+        <label class="settings-field" for="device-id">
+          <span>Device ID</span>
+          <input id="device-id" name="deviceId" type="text" maxlength="32" autocomplete="off" required>
+        </label>
+
+        <div class="device-configuration-note">
+          <span class="device-configuration-indicator" aria-hidden="true"></span>
+          <div>
+            <strong>Live readings via FastAPI</strong>
+            <p>Wi-Fi signal strength and hardware heartbeat are not provided by the sensor API.</p>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="settings-actions">
+      <p class="settings-feedback" id="settings-feedback" role="alert" aria-live="assertive" hidden></p>
+      <div class="settings-action-buttons">
+        <button class="settings-reset-button" id="reset-settings" type="button">Reset to defaults</button>
+        <button class="settings-save-button" type="submit">Save settings</button>
+      </div>
+    </div>
+  </form>
+</section>

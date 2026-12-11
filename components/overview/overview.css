@@ -1,0 +1,377 @@
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.page-heading h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -.65px;
+}
+
+.page-subtitle {
+  margin: 7px 0 0;
+  color: #8793a3;
+  font-size: 10px;
+}
+
+.data-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid #e8edf3;
+  border-radius: 5px;
+  background: #fff;
+  color: #8b97a5;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  white-space: nowrap;
+}
+
+.data-mode-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e6a14e;
+}
+
+.health-heading-icon {
+  background: #eaf8f2;
+  color: #29a77a;
+}
+
+.health-badge {
+  background: #edf8f3;
+  color: #328966;
+}
+
+.health-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 21px 0 11px;
+}
+
+.health-score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.health-score strong {
+  color: #23344a;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.health-score span {
+  color: #9ba6b3;
+  font-size: 10px;
+}
+
+.health-score-row p {
+  margin: 0;
+  color: #8491a1;
+  font-size: 8px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.health-meter {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #edf1f5;
+}
+
+.health-meter span {
+  display: block;
+  width: 96%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #32b587, #68c99e);
+}
+
+.health-breakdown {
+  margin-top: 12px;
+}
+
+.health-item {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #f0f3f6;
+}
+
+.health-item:last-child {
+  border-bottom: 0;
+}
+
+.health-item-icon {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 6px;
+  background: #f5f7fa;
+  color: #74849a;
+}
+
+.health-item-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.health-item-name {
+  flex: 1;
+  color: #647389;
+  font-size: 9px;
+}
+
+.health-item-value {
+  color: #438d70;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.health-item-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #38b487;
+}
+
+.sample-caption {
+  margin: 8px 0 0;
+  color: #a4afbb;
+  font-size: 7px;
+}
+
+.alert-history {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  padding: 8px 9px;
+  border: 1px solid #f1eee8;
+  border-radius: 6px;
+  background: #fdfbf8;
+}
+
+.alert-history-icon {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 6px;
+  background: #fff3e3;
+  color: #d2913d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.alert-history-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.alert-history-copy strong,
+.alert-history-copy small {
+  display: block;
+}
+
+.alert-history-copy strong {
+  color: #59687b;
+  font-size: 8px;
+  font-weight: 650;
+}
+
+.alert-history-copy small {
+  margin-top: 3px;
+  color: #a0a9b5;
+  font-size: 7px;
+}
+
+.alert-total {
+  color: #ca8b40;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.data-mode {
+  border-color: rgb(56 189 248 / 16%);
+  background: rgb(11 22 39 / 72%);
+  color: #9aacc2;
+}
+
+.data-mode-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgb(56 189 248 / 55%);
+}
+
+.data-mode[data-source="live"] .data-mode-dot {
+  background: #34d399;
+  box-shadow: 0 0 8px rgb(52 211 153 / 55%);
+}
+
+.health-badge[data-status="loading"] {
+  background: rgb(148 163 184 / 10%);
+  color: #94a3b8;
+}
+
+.health-score[data-status="loading"] strong,
+.health-item[data-status="loading"] .health-item-value {
+  color: #94a3b8;
+}
+
+.health-item[data-status="loading"] .health-item-dot {
+  background: #94a3b8;
+}
+
+.health-heading-icon {
+  border: 1px solid rgb(52 211 153 / 17%);
+  background: rgb(52 211 153 / 9%);
+  color: #6ee7b7;
+}
+
+.health-score strong {
+  color: #f8fafc;
+}
+
+.health-score span,
+.health-score-row p {
+  color: #94a3b8;
+}
+
+.health-meter {
+  background: rgb(148 163 184 / 15%);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 25%);
+}
+
+.health-meter span {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  box-shadow: 0 0 12px rgb(56 189 248 / 42%);
+}
+
+.health-item {
+  border-bottom-color: rgb(148 163 184 / 11%);
+}
+
+.health-item-icon {
+  border: 1px solid rgb(148 163 184 / 10%);
+  background: rgb(148 163 184 / 7%);
+  color: #8ba1bb;
+}
+
+.health-item[data-status="warning"] .health-item-value {
+  color: #fdba74;
+}
+
+.health-item[data-status="critical"] .health-item-value {
+  color: #fca5a5;
+}
+
+.health-item[data-status="warning"] .health-item-dot {
+  background: #fb923c;
+  box-shadow: 0 0 7px rgb(251 146 60 / 45%);
+}
+
+.health-item[data-status="critical"] .health-item-dot {
+  background: #f87171;
+  box-shadow: 0 0 7px rgb(248 113 113 / 45%);
+}
+
+.alert-history {
+  border-color: rgb(251 191 36 / 17%);
+  background: linear-gradient(100deg, rgb(251 191 36 / 7%), rgb(11 22 39 / 38%));
+}
+
+.alert-history-icon {
+  border: 1px solid rgb(251 191 36 / 18%);
+  background: rgb(251 191 36 / 10%);
+  color: #fcd34d;
+}
+
+.alert-history-copy strong {
+  color: #d5deea;
+}
+
+.alert-history-copy small {
+  color: #94a3b8;
+}
+
+.alert-total {
+  color: #fcd34d;
+}
+
+.health-badge[data-status="normal"] {
+  border-color: rgb(52 211 153 / 22%);
+  background: rgb(52 211 153 / 9%);
+  color: #6ee7b7;
+}
+
+.health-badge[data-status="warning"] {
+  border-color: rgb(251 146 60 / 26%);
+  background: rgb(251 146 60 / 10%);
+  color: #fdba74;
+}
+
+.health-badge[data-status="critical"] {
+  border-color: rgb(248 113 113 / 28%);
+  background: rgb(248 113 113 / 10%);
+  color: #fca5a5;
+}
+
+.health-panel[data-status="warning"] {
+  border-color: rgb(251 146 60 / 34%);
+}
+
+.health-panel[data-status="critical"] {
+  border-color: rgb(248 113 113 / 38%);
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 5%),
+    0 12px 32px rgb(0 0 0 / 20%),
+    0 0 22px rgb(248 113 113 / 8%);
+}
+
+.health-score[data-status="warning"] strong {
+  color: #fdba74;
+}
+
+.health-score[data-status="critical"] strong {
+  color: #fca5a5;
+}
+
+.health-meter[data-status="warning"] > span {
+  background: linear-gradient(90deg, #f97316, #fb923c);
+  box-shadow: 0 0 12px rgb(251 146 60 / 42%);
+}
+
+.health-meter[data-status="critical"] > span {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+  box-shadow: 0 0 12px rgb(248 113 113 / 42%);
+}
+
+.alert-history {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+
+.alert-history:hover {
+  transform: translateY(-1px);
+  border-color: rgb(56 189 248 / 34%);
+}

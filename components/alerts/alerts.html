@@ -1,0 +1,26 @@
+<template data-component-part="notification">
+  <section class="fault-notification" id="fault-notification" data-severity="warning" role="alert" aria-live="assertive" hidden>
+    <span class="fault-notification-icon" aria-hidden="true">!</span>
+    <div class="fault-notification-copy">
+      <p>ACTIVE SENSOR ALERT</p>
+      <strong data-fault-title></strong>
+      <time data-fault-time></time>
+    </div>
+    <span class="fault-severity-label" data-fault-severity></span>
+  </section>
+</template>
+
+<template data-component-part="history">
+  <section class="fault-history-section" id="alert-history" aria-labelledby="alert-history-title">
+    <div class="fault-history-heading">
+      <div>
+        <p class="section-kicker">EVENT LOG <span class="kicker-line"></span> LIVE</p>
+        <h3 id="alert-history-title">Alert history</h3>
+        <p>Detected and cleared sensor faults from this session.</p>
+      </div>
+      <span class="history-record-count" id="fault-history-count">0 events</span>
+    </div>
+    <p class="alert-history-empty" id="alert-history-empty">Waiting for live sensor readings.</p>
+    <ol class="fault-history-list" id="alert-history-list" aria-label="Sensor fault events"></ol>
+  </section>
+</template>

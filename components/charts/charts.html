@@ -1,0 +1,64 @@
+<section class="analytics-section" id="analytics" aria-labelledby="analytics-title">
+  <div class="analytics-heading">
+    <div>
+      <p class="section-kicker">TREND ANALYSIS <span class="kicker-line"></span> SUPABASE</p>
+      <h3 id="analytics-title">Real-time analytics</h3>
+      <p class="analytics-description">Historical Supabase readings labeled from database timestamps.</p>
+    </div>
+    <div class="analytics-controls">
+      <span class="analytics-demo-tag" data-sensor-stream-status="loading">
+        <span aria-hidden="true"></span>
+        <span data-sensor-stream-status-label>CHECKING SENSOR</span>
+      </span>
+      <label for="chart-time-range">Time range</label>
+      <select id="chart-time-range" name="chart-time-range">
+        <option value="1">1 minute</option>
+        <option value="5">5 minutes</option>
+        <option value="15">15 minutes</option>
+        <option value="60">1 hour</option>
+        <option value="1440" selected>24 hours</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="chart-error" id="chart-error" role="alert" hidden></p>
+  <div class="analytics-grid">
+    <article class="analytics-card">
+      <div class="analytics-card-heading">
+        <div><h4>Voltage monitoring</h4><p>Line voltage <span>·</span> V</p></div>
+        <span class="chart-live-indicator" data-sensor-stream-status="loading">
+          <span aria-hidden="true"></span>
+          <span data-chart-stream-status-label>WAITING</span>
+        </span>
+      </div>
+      <div class="chart-container">
+        <canvas id="voltage-chart" role="img" aria-label="Voltage readings over time in volts">Voltage readings over time in volts.</canvas>
+      </div>
+    </article>
+    <article class="analytics-card">
+      <div class="analytics-card-heading">
+        <div><h4>Current monitoring</h4><p>Load current <span>·</span> A</p></div>
+        <span class="chart-live-indicator" data-sensor-stream-status="loading">
+          <span aria-hidden="true"></span>
+          <span data-chart-stream-status-label>WAITING</span>
+        </span>
+      </div>
+      <div class="chart-container">
+        <canvas id="current-chart" role="img" aria-label="Current readings over time in amperes">Current readings over time in amperes.</canvas>
+      </div>
+    </article>
+    <article class="analytics-card">
+      <div class="analytics-card-heading">
+        <div><h4>Temperature monitoring</h4><p>Transformer temperature <span>·</span> °C</p></div>
+        <span class="chart-live-indicator" data-sensor-stream-status="loading">
+          <span aria-hidden="true"></span>
+          <span data-chart-stream-status-label>WAITING</span>
+        </span>
+      </div>
+      <div class="chart-container">
+        <canvas id="temperature-chart" role="img" aria-label="Temperature readings over time in degrees Celsius">Temperature readings over time in degrees Celsius.</canvas>
+      </div>
+    </article>
+  </div>
+  <p class="analytics-footnote" id="analytics-footnote">Loading historical Supabase readings…</p>
+</section>
